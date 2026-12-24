@@ -15,6 +15,11 @@ class IdeaServiceProvider extends BaseAddonServiceProvider
     protected string $uuid = 'idea';
 
 
+    protected function adminPermission(): string
+    {
+        return Permission::MANAGE_EXTENSIONS;
+    }
+
     public function boot()
     {
         $this->loadViews();

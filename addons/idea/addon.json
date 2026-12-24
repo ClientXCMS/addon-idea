@@ -2,7 +2,7 @@
     "name": "Idea",
     "description": "Ideas board with votes, comments and Fider import.",
     "uuid": "idea",
-    "version": "1.0",
+    "version": "1.1",
     "author": {
         "name": "CLIENTXCMS",
         "email": "contact@clientxcms.com"
