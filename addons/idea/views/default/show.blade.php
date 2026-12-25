@@ -1,12 +1,6 @@
 @extends('layouts.front')
 @section('title', $idea->title)
 @section('content')
-    @php
-        $markdown = new Parsedown();
-        if (method_exists($markdown, 'setSafeMode')) {
-            $markdown->setSafeMode(true);
-        }
-    @endphp
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         @include('shared/alerts')
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -38,14 +32,14 @@
                     <h1 class="mt-3 text-3xl font-bold text-gray-900 dark:text-white">{{ $idea->title }}</h1>
                     <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ __('idea::lang.by') }} {{ $idea->customer?->excerptFullName() ?? __('idea::lang.deleted_user') }}</p>
                     <div class="mt-6 prose dark:prose-invert max-w-none text-gray-700 dark:text-gray-300">
-                        {!! $markdown->text($idea->description ?: '') !!}
+                        {!! \App\Addons\Idea\IdeaText::html($idea->description) !!}
                     </div>
 
                     @if($idea->response)
                         <div class="mt-6 rounded-lg border border-green-200 dark:border-green-900 bg-green-50 dark:bg-green-950 p-5">
                             <h2 class="text-sm font-semibold text-green-800 dark:text-green-200">{{ __('idea::lang.official_response') }}</h2>
                             <div class="prose prose-sm dark:prose-invert mt-2 max-w-none text-green-900 dark:text-green-100">
-                                {!! $markdown->text($idea->response) !!}
+                                {!! \App\Addons\Idea\IdeaText::html($idea->response) !!}
                             </div>
                         </div>
                     @endif
@@ -78,7 +72,7 @@
                                     · {{ $comment->created_at?->format('d/m/Y H:i') }}
                                 </div>
                                 <div class="prose prose-sm dark:prose-invert mt-2 max-w-none text-gray-700 dark:text-gray-300">
-                                    {!! $markdown->text($comment->content) !!}
+                                    {!! \App\Addons\Idea\IdeaText::html($comment->content) !!}
                                 </div>
                             </div>
                         @empty

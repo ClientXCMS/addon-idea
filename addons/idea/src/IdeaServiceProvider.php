@@ -3,7 +3,6 @@
 namespace App\Addons\Idea;
 
 use App\Addons\Idea\Controllers\Admin\IdeaCommentController;
-use App\Addons\Idea\Controllers\Admin\IdeaImportController;
 use App\Addons\Idea\Controllers\Admin\IdeaPostController;
 use App\Addons\Idea\Controllers\Admin\IdeaTagController;
 use App\Extensions\BaseAddonServiceProvider;
@@ -14,6 +13,10 @@ class IdeaServiceProvider extends BaseAddonServiceProvider
 {
     protected string $uuid = 'idea';
 
+    protected function adminPermission(): string
+    {
+        return Permission::MANAGE_EXTENSIONS;
+    }
 
     public function boot()
     {
